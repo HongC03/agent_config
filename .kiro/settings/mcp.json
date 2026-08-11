@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "codebase-memory": {
+      "command": "codebase-memory-mcp",
+      "args": [],
+      "disabled": false,
+      "disabledTools": ["manage_adr"],
+      "autoApprove": [
+        "list_projects",
+        "index_status",
+        "index_repository",
+        "get_architecture",
+        "search_graph",
+        "search_code",
+        "trace_call_path",
+        "detect_changes",
+        "get_code_snippet"
+      ]
+    }
+  }
+}

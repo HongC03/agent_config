@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Team Share Test Hook",
+      "trigger": "SessionStart",
+      "description": "Confirms that the repository’s tracked Kiro hook loaded in a new session.",
+      "action": {
+        "type": "agent",
+        "prompt": "This is a shared repository hook verification. When this session starts, state exactly: TEAM-SHARED-HOOK-WORKING"
+      }
+    }
+  ]
+}

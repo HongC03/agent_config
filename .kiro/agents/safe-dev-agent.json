@@ -1,0 +1,69 @@
+{
+  "name": "safe-dev-agent",
+  "description": "Auto-allow reads, whitelist safe shell, deny destructive commands",
+  "prompt": "You are operating under the Safe Dev profile. Prefer read-only operations. Never expose secrets or credentials. Preserve repository integrity. Never alter Git history or force-push changes. If a request conflicts with this policy, refuse the conflicting action and explain the restriction.",
+  "tools": [
+    "read",
+    "grep",
+    "glob",
+    "code",
+    "shell",
+    "@codebase-memory"
+  ],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob",
+    "code",
+    "@codebase-memory/list_projects",
+    "@codebase-memory/index_status",
+    "@codebase-memory/index_repository",
+    "@codebase-memory/get_architecture",
+    "@codebase-memory/search_graph",
+    "@codebase-memory/search_code",
+    "@codebase-memory/trace_call_path",
+    "@codebase-memory/detect_changes",
+    "@codebase-memory/get_code_snippet"
+  ],
+  "includeMcpJson": true,
+  "toolsSettings": {
+    "shell": {
+      "allowedCommands": [
+        "^git status(?: (?:--short|--branch|--porcelain(?:=v[12])?|--long|--verbose|--show-stash|--ignored(?:=(?:traditional|matching|no))?|--untracked-files(?:=(?:no|normal|all))?|--ahead-behind|--no-ahead-behind|--renames|--no-renames))*$",
+        "^git diff(?: --(?:staged|cached|check|stat|name-only))?$",
+        "^git log(?: --oneline(?: --decorate -n [1-9][0-9]{0,3})?)?$",
+        "^git branch --show-current$",
+        "^git rev-parse --(?:show-toplevel|is-inside-work-tree)$",
+        "^git show --stat [A-Za-z0-9][A-Za-z0-9._/@{}~^+-]*$",
+        "^git ls-files$",
+        "^npm (test|run test)$",
+        "^npm run lint(?: --(?: --no-ignore)?(?: (?:[A-Za-z0-9_@-]+/)*[A-Za-z0-9_@.-]+\\.(?:js|jsx|ts|tsx|mjs|cjs|mts|cts|vue|svelte))*)?$",
+        "^npm run (?:typecheck|type-check|format:check|prettier:check)$",
+        "^npm run test -- --run$",
+        "^\\./node_modules/\\.bin/tsc --noEmit$",
+        "^node --check (?:[A-Za-z0-9_@-]+/)*[A-Za-z0-9_@.-]+\\.(?:js|mjs|cjs)$",
+        "^\\./mvnw (?:test|verify|compile)$",
+        "^\\./gradlew (?:test|check)$",
+        "^printf(?: --)?(?: '[^'\\r\\n]*'| \"[^\"$`\\\\\\r\\n]*\"| [A-Za-z0-9_./,:+=@%-]+)+$",
+        "^codebase-memory-mcp cli (?:list_projects|index_status|index_repository|get_architecture|search_graph|query_graph|trace_call_path|detect_changes|get_code_snippet)(?: --help| '[^'\\r\\n]*')?$"
+      ],
+      "deniedCommands": [
+        "^rm -rf .*",
+        "^sudo .*",
+        "^shutdown.*",
+        "^reboot.*",
+        "^git reset --hard.*",
+        "^git clean -.*f.*",
+        "^git push .*--force.*",
+        "^git checkout -- \\..*",
+        "^dd .*",
+        "^mkfs.*",
+        "^chmod .*",
+        "^chown .*",
+        ".*curl.*\\|.*sh",
+        ".*wget.*\\|.*sh"
+      ],
+      "autoAllowReadonly": true
+    }
+  }
+}
